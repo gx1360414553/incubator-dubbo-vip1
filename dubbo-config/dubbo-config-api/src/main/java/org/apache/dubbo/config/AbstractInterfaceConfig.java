@@ -539,7 +539,7 @@ public abstract class AbstractInterfaceConfig extends AbstractMethodConfig {
                 configCenterConfig.setProtocol(rc.getProtocol());
                 configCenterConfig.setAddress(rc.getAddress());
                 configCenterConfig.setHighestPriority(false);
-                configCenterConfig.init();
+                configCenterConfig.init();//初始化注册中心
                 return null;
             });
         });

@@ -17,7 +17,7 @@ public class AdaptiveCar implements Car { //car的代理实现类
 
     @Override
     public void getColor() {
-
+        System.out.println("AdaptiveCar");
     }
 
     @Override

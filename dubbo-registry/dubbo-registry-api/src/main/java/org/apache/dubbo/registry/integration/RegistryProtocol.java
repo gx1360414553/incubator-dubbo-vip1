@@ -169,18 +169,18 @@ public class RegistryProtocol implements Protocol {
     public <T> Exporter<T> export(final Invoker<T> originInvoker) throws RpcException {
         URL registryUrl = getRegistryUrl(originInvoker);//Zookeeper的Url
         // url to export locally
-        URL providerUrl = getProviderUrl(originInvoker);//提供的服务的Url
+        URL providerUrl = getProviderUrl(originInvoker);//解析url的Map(export)获取提供的服务的Url
 
         // Subscribe the override data
         // FIXME When the provider subscribes, it will affect the scene : a certain JVM exposes the service and call
         //  the same service. Because the subscribed is cached key with the name of the service, it causes the
         //  subscription information to cover.
-        //注册监听器 监听配置中心节点路径/dubbo/config/应用名/configurators 中信息的修改  针对新版 2.7
+        //注册监听器 监听配置中心节点路径/dubbo/config/服务名/configurators 中信息的修改  针对新版 2.7
         final URL overrideSubscribeUrl = getSubscribedOverrideUrl(providerUrl);
         final OverrideListener overrideSubscribeListener = new OverrideListener(overrideSubscribeUrl, originInvoker); //配置修改的监听器
         overrideListeners.put(overrideSubscribeUrl, overrideSubscribeListener);// url 监听器 存入Map
 
-        providerUrl = overrideUrlWithConfig(providerUrl, overrideSubscribeListener);
+        providerUrl = overrideUrlWithConfig(providerUrl, overrideSubscribeListener);//根据zookeeper的Service配置来更新providerUrl
         //export invoker
         final ExporterChangeableWrapper<T> exporter = doLocalExport(originInvoker, providerUrl); // 如果是协议的server如果是tomcat就会去启动tomcat容器，jetty就会启动jetty
 
@@ -221,7 +221,6 @@ public class RegistryProtocol implements Protocol {
             synchronized (bounds) {
                 exporter = (ExporterChangeableWrapper<T>) bounds.get(key);
                 if (exporter == null) {
-
                     final Invoker<?> invokerDelegete = new InvokerDelegate<T>(originInvoker, providerUrl);
                     exporter = new ExporterChangeableWrapper<T>((Exporter<T>) protocol.export(invokerDelegete), originInvoker); //设置过滤链，启动tomcat
                     bounds.put(key, exporter);//保存已经暴露过的invoker
