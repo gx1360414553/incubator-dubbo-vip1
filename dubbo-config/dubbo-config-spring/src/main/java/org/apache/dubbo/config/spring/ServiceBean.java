@@ -109,7 +109,7 @@ public class ServiceBean<T> extends ServiceConfig<T> implements InitializingBean
 
     @Override
     @SuppressWarnings({"unchecked", "deprecation"})
-    // 这里就是初始化，一个service，到底属于哪个应用，哪个provider，那么modual，我们在配置文件中并没有明确的指定，所以需要在这里去进行初始化
+    // 这里就是初始化，一个service，到底属于哪个应用，哪个provider，那么module，我们在配置文件中并没有明确的指定，所以需要在这里去进行初始化
     // 这里并没有配置直接的覆盖
     public void afterPropertiesSet() throws Exception {
         System.out.println("SeviceBean。。。");

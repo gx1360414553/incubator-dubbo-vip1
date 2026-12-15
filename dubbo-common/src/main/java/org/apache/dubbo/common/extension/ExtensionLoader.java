@@ -570,8 +570,10 @@ public class ExtensionLoader<T> {
                         }
                         try {
                             String property = method.getName().length() > 3 ? method.getName().substring(3, 4).toLowerCase() + method.getName().substring(4) : "";
-                            // 如果在spring容器中已经存在了一个对象就会直接去容器中的对象
                             // 如果没有，则会使用SpiExtensionFactory来获取对象，这个时候，property没有使用到，会直接根据pt来生成Adaptive类并且构造实例，也就是dubbo的代理对象
+                            // 如果在spring容器中已经存在了一个对象就会直接去容器中的对象
+                            //0 = {SpiExtensionFactory@2695}
+                            //1 = {SpringExtensionFactory@2696}
                             Object object = objectFactory.getExtension(pt, property);
                             if (object != null) {
                                 method.invoke(instance, object); // set方法
