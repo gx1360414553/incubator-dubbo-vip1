@@ -47,3 +47,20 @@ public class CarDemo {
         }
     }
 }
+
+//org.apache.dubbo.common.extension.ExtensionLoader.createAdaptiveExtensionClassCode方法代理生成的类
+//package com.luban.dubbo_spi.api;
+//import org.apache.dubbo.common.extension.ExtensionLoader;
+//
+//public class Car$Adaptive implements com.luban.dubbo_spi.api.Car {
+//
+//    public void getColor() {throw new UnsupportedOperationException("method public abstract void com.luban.dubbo_spi.api.Car.getColor() of interface com.luban.dubbo_spi.api.Car is not adaptive method!");
+//    }
+//    public void getColorForUrl(org.apache.dubbo.common.URL arg0) {
+//        if (arg0 == null) throw new IllegalArgumentException("url == null");
+//        org.apache.dubbo.common.URL url = arg0;
+//        String extName = url.getParameter("car");
+//        if(extName == null) throw new IllegalStateException("Fail to get extension(com.luban.dubbo_spi.api.Car) name from url(" + url.toString() + ") use keys([car])");
+//        com.luban.dubbo_spi.api.Car extension = (com.luban.dubbo_spi.api.Car)ExtensionLoader.getExtensionLoader(com.luban.dubbo_spi.api.Car.class).getExtension(extName);extension.getColorForUrl(arg0);
+//    }
+//}
